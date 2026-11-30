@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nama_obat');
             $table->string('kategori');
             $table->integer('jumlah_stok');
-            $table->string('satuan');
+            $table->string('satuan')->default('Pcs');
             $table->date('tanggal_kadaluarsa');
             $table->timestamps();
         });

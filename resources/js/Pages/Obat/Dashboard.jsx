@@ -101,11 +101,19 @@ export default function DashboardObat({ obats }) {
                                 <span className="text-lg font-medium">
                                     Data Obat
                                 </span>
-                                <Button
-                                    onClick={() => setActiveDialog("create")}
-                                >
-                                    Tambah Obat
-                                </Button>
+                                <div className="flex gap-2">
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => window.open(route("pdf.obat"), "_blank")}
+                                    >
+                                        Export PDF
+                                    </Button>
+                                    <Button
+                                        onClick={() => setActiveDialog("create")}
+                                    >
+                                        Tambah Obat
+                                    </Button>
+                                </div>
                             </div>
                             <div className="bg-white dark:bg-gray-800 overflow-hidden sm:rounded-lg border border-gray-200 dark:border-gray-700">
                                 <div className="overflow-x-auto">

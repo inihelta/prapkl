@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('kunjungans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('siswa_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('obat_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('siswa_id')->constrained('siswas')->cascadeOnDelete();
+            $table->foreignId('obat_id')->nullable()->constrained('obats')->nullOnDelete();
             $table->dateTime('tanggal_kunjungan');
             $table->text('keluhan');
             $table->integer('jumlah_obat');

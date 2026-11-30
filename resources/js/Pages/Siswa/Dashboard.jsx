@@ -85,11 +85,11 @@ export default function DashboardSiswa({ siswas }) {
         <AuthenticatedLayout
             header={
                 <h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-                    Dashboard Siswa
+                    Manajemen Siswa
                 </h2>
             }
         >
-            <Head title="Dashboard Siswa" />
+            <Head title="Manajemen Siswa" />
 
             <div className="py-12">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
@@ -99,11 +99,26 @@ export default function DashboardSiswa({ siswas }) {
                                 <span className="text-lg font-medium">
                                     Data Siswa
                                 </span>
-                                <Button
-                                    onClick={() => setActiveDialog("create")}
-                                >
-                                    Tambah Siswa
-                                </Button>
+                                <div className="flex gap-2">
+                                    <Button
+                                        variant="outline"
+                                        onClick={() =>
+                                            window.open(
+                                                route("pdf.siswa"),
+                                                "_blank",
+                                            )
+                                        }
+                                    >
+                                        Export PDF
+                                    </Button>
+                                    <Button
+                                        onClick={() =>
+                                            setActiveDialog("create")
+                                        }
+                                    >
+                                        Tambah Siswa
+                                    </Button>
+                                </div>
                             </div>
                             <div className="bg-white dark:bg-gray-800 overflow-hidden sm:rounded-lg border border-gray-200 dark:border-gray-700">
                                 <div className="overflow-x-auto">

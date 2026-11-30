@@ -101,11 +101,19 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
                                 <span className="text-lg font-medium">
                                     Data Kunjungan
                                 </span>
-                                <Button
-                                    onClick={() => setActiveDialog("create")}
-                                >
-                                    Tambah Kunjungan
-                                </Button>
+                                <div className="flex gap-2">
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => window.open(route("pdf.kunjungan"), "_blank")}
+                                    >
+                                        Export PDF
+                                    </Button>
+                                    <Button
+                                        onClick={() => setActiveDialog("create")}
+                                    >
+                                        Tambah Kunjungan
+                                    </Button>
+                                </div>
                             </div>
                             <div className="bg-white dark:bg-gray-800 overflow-hidden sm:rounded-lg border border-gray-200 dark:border-gray-700">
                                 <div className="overflow-x-auto">

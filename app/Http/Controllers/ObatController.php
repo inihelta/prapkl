@@ -12,7 +12,7 @@ class ObatController extends Controller
     {
         $obats = Obat::latest()->get();
         // return view('obats.index', compact('obats'));
-        return Inertia::render('Obat', ['obats' => $obats]);
+        return Inertia::render('Obat/Dashboard', ['obats' => $obats]);
     }
 
     public function store(Request $request)
