@@ -7,20 +7,20 @@ use App\Models\Siswa;
 use App\Models\Obat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Inertia\Inertia;
 
 class KunjunganController extends Controller
 {
     public function index()
     {
-        $kunjungans = Kunjungan::with(['siswa', 'obat'])->latest('waktu_kunjungan')->get();
-        return view('kunjungans.index', compact('kunjungans'));
-    }
-
-    public function create()
-    {
+        $kunjungans = Kunjungan::with(['siswa', 'obat'])->latest('tanggal_kunjungan')->get();
         $siswas = Siswa::orderBy('nama')->get();
-        $obats = Obat::where('stok', '>', 0)->orderBy('nama_obat')->get();
-        return view('kunjungans.create', compact('siswas', 'obats'));
+        $obats = Obat::orderBy('nama_obat')->get();
+        return Inertia::render('Kunjungan/Dashboard', [
+            'kunjungans' => $kunjungans,
+            'siswas' => $siswas,
+            'obats' => $obats,
+        ]);
     }
 
     public function store(Request $request)
@@ -30,7 +30,8 @@ class KunjunganController extends Controller
             'obat_id' => 'nullable|exists:obats,id',
             'keluhan' => 'required|string',
             'jumlah_obat' => 'nullable|integer|min:1',
-            'waktu_kunjungan' => 'required|date',
+            'tanggal_kunjungan' => 'required|datetime',
+
         ]);
 
         $validated['jumlah_obat'] = $request->filled('obat_id') ? ($validated['jumlah_obat'] ?? 1) : 0;
@@ -43,20 +44,7 @@ class KunjunganController extends Controller
             }
         });
 
-        return redirect()->route('kunjungans.index')->with('success', 'Data kunjungan berhasil dicatat.');
-    }
-
-    public function show(Kunjungan $kunjungan)
-    {
-        $kunjungan->load(['siswa', 'obat']);
-        return view('kunjungans.show', compact('kunjungan'));
-    }
-
-    public function edit(Kunjungan $kunjungan)
-    {
-        $siswas = Siswa::orderBy('nama')->get();
-        $obats = Obat::orderBy('nama_obat')->get();
-        return view('kunjungans.edit', compact('kunjungan', 'siswas', 'obats'));
+        return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil dicatat.');
     }
 
     public function update(Request $request, Kunjungan $kunjungan)
@@ -66,7 +54,7 @@ class KunjunganController extends Controller
             'obat_id' => 'nullable|exists:obats,id',
             'keluhan' => 'required|string',
             'jumlah_obat' => 'nullable|integer|min:1',
-            'waktu_kunjungan' => 'required|date',
+            'tanggal_kunjungan' => 'required|datetime',
         ]);
 
         $validated['jumlah_obat'] = $request->filled('obat_id') ? ($validated['jumlah_obat'] ?? 1) : 0;
@@ -85,7 +73,7 @@ class KunjunganController extends Controller
             }
         });
 
-        return redirect()->route('kunjungans.index')->with('success', 'Data kunjungan berhasil diperbarui.');
+        return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil diperbarui.');
     }
 
     public function destroy(Kunjungan $kunjungan)
@@ -98,6 +86,6 @@ class KunjunganController extends Controller
             $kunjungan->delete();
         });
 
-        return redirect()->route('kunjungans.index')->with('success', 'Data kunjungan berhasil dihapus.');
+        return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil dihapus.');
     }
 }

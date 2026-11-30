@@ -31,10 +31,22 @@ export default function AuthenticatedLayout({ header, children }) {
                                     Dashboard
                                 </NavLink>
                                 <NavLink
-                                    href={route("siswa.dashboard")}
-                                    active={route().current("siswa.dashboard")}
+                                    href={route("siswa.index")}
+                                    active={route().current("siswa.index")}
                                 >
                                     Siswa
+                                </NavLink>
+                                <NavLink
+                                    href={route("obat.index")}
+                                    active={route().current("obat.index")}
+                                >
+                                    Obat
+                                </NavLink>
+                                <NavLink
+                                    href={route("kunjungan.index")}
+                                    active={route().current("kunjungan.index")}
+                                >
+                                    Kunjungan
                                 </NavLink>
                             </div>
                         </div>
@@ -139,6 +151,24 @@ export default function AuthenticatedLayout({ header, children }) {
                             active={route().current("dashboard")}
                         >
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route("siswa.index")}
+                            active={route().current("siswa.index")}
+                        >
+                            Siswa
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route("obat.index")}
+                            active={route().current("obat.index")}
+                        >
+                            Obat
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route("kunjungan.index")}
+                            active={route().current("kunjungan.index")}
+                        >
+                            Kunjungan
                         </ResponsiveNavLink>
                     </div>
 

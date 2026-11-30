@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\ObatController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiswaController;
+use App\Http\Controllers\KunjunganController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -21,7 +23,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');
-    Route::get('/siswa', [SiswaController::class, "index"])->name('siswa.dashboard');
+    Route::resource('/siswa', SiswaController::class)->names('siswa');
+    Route::resource('/obat', ObatController::class)->names('obat');
+    Route::resource('/kunjungan', KunjunganController::class)->names('kunjungan');
 });
 
 Route::middleware('auth')->group(function () {
