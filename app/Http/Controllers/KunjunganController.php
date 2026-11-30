@@ -29,9 +29,8 @@ class KunjunganController extends Controller
             'siswa_id' => 'required|exists:siswas,id',
             'obat_id' => 'nullable|exists:obats,id',
             'keluhan' => 'required|string',
-            'jumlah_obat' => 'nullable|integer|min:1',
-            'tanggal_kunjungan' => 'required|datetime',
-
+            'jumlah_obat' => 'nullable|integer|min:0',
+            'tanggal_kunjungan' => 'required|date',
         ]);
 
         $validated['jumlah_obat'] = $request->filled('obat_id') ? ($validated['jumlah_obat'] ?? 1) : 0;
@@ -40,7 +39,7 @@ class KunjunganController extends Controller
             Kunjungan::create($validated);
 
             if (!empty($validated['obat_id']) && $validated['jumlah_obat'] > 0) {
-                Obat::where('id', $validated['obat_id'])->decrement('stok', $validated['jumlah_obat']);
+                Obat::where('id', $validated['obat_id'])->decrement('jumlah_stok', $validated['jumlah_obat']);
             }
         });
 
@@ -53,23 +52,21 @@ class KunjunganController extends Controller
             'siswa_id' => 'required|exists:siswas,id',
             'obat_id' => 'nullable|exists:obats,id',
             'keluhan' => 'required|string',
-            'jumlah_obat' => 'nullable|integer|min:1',
-            'tanggal_kunjungan' => 'required|datetime',
+            'jumlah_obat' => 'nullable|integer|min:0',
+            'tanggal_kunjungan' => 'required|date',
         ]);
 
         $validated['jumlah_obat'] = $request->filled('obat_id') ? ($validated['jumlah_obat'] ?? 1) : 0;
 
         DB::transaction(function () use ($validated, $kunjungan) {
-            // Kembalikan stok obat lama jika sebelumnya memakai obat
             if ($kunjungan->obat_id && $kunjungan->jumlah_obat > 0) {
-                Obat::where('id', $kunjungan->obat_id)->increment('stok', $kunjungan->jumlah_obat);
+                Obat::where('id', $kunjungan->obat_id)->increment('jumlah_stok', $kunjungan->jumlah_obat);
             }
 
             $kunjungan->update($validated);
 
-            // Kurangi stok obat baru jika dipilih
             if (!empty($validated['obat_id']) && $validated['jumlah_obat'] > 0) {
-                Obat::where('id', $validated['obat_id'])->decrement('stok', $validated['jumlah_obat']);
+                Obat::where('id', $validated['obat_id'])->decrement('jumlah_stok', $validated['jumlah_obat']);
             }
         });
 
@@ -80,7 +77,7 @@ class KunjunganController extends Controller
     {
         DB::transaction(function () use ($kunjungan) {
             if ($kunjungan->obat_id && $kunjungan->jumlah_obat > 0) {
-                Obat::where('id', $kunjungan->obat_id)->increment('stok', $kunjungan->jumlah_obat);
+                Obat::where('id', $kunjungan->obat_id)->increment('jumlah_stok', $kunjungan->jumlah_obat);
             }
 
             $kunjungan->delete();

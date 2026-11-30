@@ -23,7 +23,7 @@ export default function DashboardObat({ obats }) {
         nama_obat: "",
         kategori: "",
         jumlah_stok: 0,
-        satuan: "",
+        satuan: "Pcs",
         tanggal_kadaluarsa: "",
     });
 

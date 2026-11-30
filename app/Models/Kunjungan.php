@@ -19,11 +19,11 @@ class Kunjungan extends Model
         'tanggal_kunjungan' => 'datetime',
     ];
 
-    public function Obats(): BelongsTo
+    public function obat(): BelongsTo
     {
         return $this->BelongsTo(Obat::class);
     }
-    public function Siswas(): BelongsTo
+    public function siswa(): BelongsTo
     {
         return $this->BelongsTo(Siswa::class);
     }
