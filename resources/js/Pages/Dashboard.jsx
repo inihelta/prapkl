@@ -9,6 +9,7 @@ import {
     AlertTriangle,
     TrendingUp,
     Calendar,
+    Download,
 } from "lucide-react";
 
 const StatCard = ({ title, value, icon: Icon, color, href, subtitle }) => (
@@ -296,6 +297,24 @@ export default function Dashboard({ stats, kunjungan_terbaru, obat_habis }) {
                                 <Button variant="ghost" className="gap-2">
                                     <ClipboardList className="w-4 h-4" />
                                     Export PDF Kunjungan
+                                </Button>
+                            </a>
+                            <a href={route("excel.siswa")} target="_blank">
+                                <Button variant="ghost" className="gap-2">
+                                    <Download className="w-4 h-4" />
+                                    Export Excel Siswa
+                                </Button>
+                            </a>
+                            <a href={route("excel.obat")} target="_blank">
+                                <Button variant="ghost" className="gap-2">
+                                    <Download className="w-4 h-4" />
+                                    Export Excel Obat
+                                </Button>
+                            </a>
+                            <a href={route("excel.kunjungan")} target="_blank">
+                                <Button variant="ghost" className="gap-2">
+                                    <Download className="w-4 h-4" />
+                                    Export Excel Kunjungan
                                 </Button>
                             </a>
                         </div>

@@ -14,6 +14,7 @@ import { useForm, Head as InertiaHead } from "@inertiajs/react";
 import InputError from "@/Components/InputError";
 import InputLabel from "@/Components/InputLabel";
 import TextInput from "@/Components/TextInput";
+import { Download } from "lucide-react";
 
 export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
     const [activeDialog, setActiveDialog] = useState(null);
@@ -107,6 +108,13 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
                                         onClick={() => window.open(route("pdf.kunjungan"), "_blank")}
                                     >
                                         Export PDF
+                                    </Button>
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => window.open(route("excel.kunjungan"), "_blank")}
+                                    >
+                                        <Download className="w-4 h-4 mr-1" />
+                                        Export Excel
                                     </Button>
                                     <Button
                                         onClick={() => setActiveDialog("create")}

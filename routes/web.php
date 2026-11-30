@@ -44,10 +44,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
     Route::resource('/siswa', SiswaController::class)->names('siswa');
     Route::get('/export/siswa', [PDFController::class, "generateSiswa"])->name('pdf.siswa');
+    Route::get('/export/siswa/excel', [PDFController::class, "exportSiswa"])->name('excel.siswa');
     Route::resource('/obat', ObatController::class)->names('obat');
     Route::get('/export/obat', [PDFController::class, "generateObat"])->name('pdf.obat');
+    Route::get('/export/obat/excel', [PDFController::class, "exportObat"])->name('excel.obat');
     Route::resource('/kunjungan', KunjunganController::class)->names('kunjungan');
     Route::get('/export/kunjungan', [PDFController::class, "generateKunjungan"])->name('pdf.kunjungan');
+    Route::get('/export/kunjungan/excel', [PDFController::class, "exportKunjungan"])->name('excel.kunjungan');
 });
 
 Route::middleware('auth')->group(function () {
