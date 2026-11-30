@@ -8,11 +8,25 @@ use Inertia\Inertia;
 
 class SiswaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $siswas = Siswa::latest()->get();
+        $search = $request->get('search', '');
+
+        $siswas = Siswa::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama', 'like', "%{$search}%")
+                      ->orWhere('kelas', 'like', "%{$search}%")
+                      ->orWhere('jurusan', 'like', "%{$search}%")
+                      ->orWhere('no_hp', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->get();
+
         return Inertia::render('Siswa/Dashboard', [
-            "siswas" => $siswas
+            "siswas" => $siswas,
+            "search" => $search,
         ]);
     }
 

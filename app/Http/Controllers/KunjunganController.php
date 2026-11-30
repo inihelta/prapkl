@@ -11,15 +11,33 @@ use Inertia\Inertia;
 
 class KunjunganController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $kunjungans = Kunjungan::with(['siswa', 'obat'])->latest('tanggal_kunjungan')->get();
+        $search = $request->get('search', '');
+
+        $kunjungans = Kunjungan::with(['siswa', 'obat'])
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('keluhan', 'like', "%{$search}%")
+                      ->orWhereHas('siswa', function ($sq) use ($search) {
+                          $sq->where('nama', 'like', "%{$search}%");
+                      })
+                      ->orWhereHas('obat', function ($oq) use ($search) {
+                          $oq->where('nama_obat', 'like', "%{$search}%");
+                      });
+                });
+            })
+            ->latest('tanggal_kunjungan')
+            ->get();
+
         $siswas = Siswa::orderBy('nama')->get();
         $obats = Obat::orderBy('nama_obat')->get();
+
         return Inertia::render('Kunjungan/Dashboard', [
             'kunjungans' => $kunjungans,
             'siswas' => $siswas,
             'obats' => $obats,
+            'search' => $search,
         ]);
     }
 

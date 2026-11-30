@@ -10,15 +10,16 @@ import {
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
 import { useState } from "react";
-import { useForm, Head as InertiaHead } from "@inertiajs/react";
+import { useForm, Head as InertiaHead, router } from "@inertiajs/react";
 import InputError from "@/Components/InputError";
 import InputLabel from "@/Components/InputLabel";
 import TextInput from "@/Components/TextInput";
-import { Download } from "lucide-react";
+import { Download, Search, X } from "lucide-react";
 
-export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
+export default function DashboardKunjungan({ kunjungans, siswas, obats, search }) {
     const [activeDialog, setActiveDialog] = useState(null);
     const [editingKunjungan, setEditingKunjungan] = useState(null);
+    const [searchInput, setSearchInput] = useState(search || '');
 
     const createForm = useForm({
         siswa_id: "",
@@ -27,6 +28,20 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
         jumlah_obat: 0,
         tanggal_kunjungan: new Date().toISOString().slice(0, 16),
     });
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        router.get(route('kunjungan.index'), { search: searchInput }, { only: ['kunjungans', 'search'] });
+    };
+
+    const handleSearchChange = (e) => {
+        setSearchInput(e.target.value);
+    };
+
+    const clearSearch = () => {
+        setSearchInput('');
+        router.get(route('kunjungan.index'), { search: '' }, { only: ['kunjungans', 'search'] });
+    };
 
     const editForm = useForm({
         siswa_id: "",
@@ -102,7 +117,26 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
                                 <span className="text-lg font-medium">
                                     Data Kunjungan
                                 </span>
-                                <div className="flex gap-2">
+                                <div className="flex gap-2 items-center">
+                                    <form onSubmit={handleSearch} className="relative">
+                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                        <input
+                                            type="text"
+                                            value={searchInput}
+                                            onChange={handleSearchChange}
+                                            placeholder="Cari keluhan, nama siswa, nama obat..."
+                                            className="pl-10 pr-10 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-500 w-64"
+                                        />
+                                        {searchInput && (
+                                            <button
+                                                type="button"
+                                                onClick={clearSearch}
+                                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                            >
+                                                <X className="w-4 h-4" />
+                                            </button>
+                                        )}
+                                    </form>
                                     <Button
                                         variant="outline"
                                         onClick={() => window.open(route("pdf.kunjungan"), "_blank")}

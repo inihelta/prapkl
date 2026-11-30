@@ -10,15 +10,16 @@ import {
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
 import { useState } from "react";
-import { useForm, Head as InertiaHead } from "@inertiajs/react";
+import { useForm, Head as InertiaHead, router } from "@inertiajs/react";
 import InputError from "@/Components/InputError";
 import InputLabel from "@/Components/InputLabel";
 import TextInput from "@/Components/TextInput";
-import { Download } from "lucide-react";
+import { Download, Search, X } from "lucide-react";
 
-export default function DashboardObat({ obats }) {
+export default function DashboardObat({ obats, search }) {
     const [activeDialog, setActiveDialog] = useState(null);
     const [editingObat, setEditingObat] = useState(null);
+    const [searchInput, setSearchInput] = useState(search || '');
 
     const createForm = useForm({
         nama_obat: "",
@@ -27,6 +28,20 @@ export default function DashboardObat({ obats }) {
         satuan: "Pcs",
         tanggal_kadaluarsa: "",
     });
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        router.get(route('obat.index'), { search: searchInput }, { only: ['obats', 'search'] });
+    };
+
+    const handleSearchChange = (e) => {
+        setSearchInput(e.target.value);
+    };
+
+    const clearSearch = () => {
+        setSearchInput('');
+        router.get(route('obat.index'), { search: '' }, { only: ['obats', 'search'] });
+    };
 
     const editForm = useForm({
         nama_obat: "",
@@ -102,7 +117,26 @@ export default function DashboardObat({ obats }) {
                                 <span className="text-lg font-medium">
                                     Data Obat
                                 </span>
-                                <div className="flex gap-2">
+                                <div className="flex gap-2 items-center">
+                                    <form onSubmit={handleSearch} className="relative">
+                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                        <input
+                                            type="text"
+                                            value={searchInput}
+                                            onChange={handleSearchChange}
+                                            placeholder="Cari nama obat, kategori, satuan..."
+                                            className="pl-10 pr-10 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-gray-500 w-64"
+                                        />
+                                        {searchInput && (
+                                            <button
+                                                type="button"
+                                                onClick={clearSearch}
+                                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                            >
+                                                <X className="w-4 h-4" />
+                                            </button>
+                                        )}
+                                    </form>
                                     <Button
                                         variant="outline"
                                         onClick={() => window.open(route("pdf.obat"), "_blank")}

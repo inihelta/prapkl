@@ -8,11 +8,25 @@ use Inertia\Inertia;
 
 class ObatController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $obats = Obat::latest()->get();
-        // return view('obats.index', compact('obats'));
-        return Inertia::render('Obat/Dashboard', ['obats' => $obats]);
+        $search = $request->get('search', '');
+
+        $obats = Obat::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_obat', 'like', "%{$search}%")
+                      ->orWhere('kategori', 'like', "%{$search}%")
+                      ->orWhere('satuan', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->get();
+
+        return Inertia::render('Obat/Dashboard', [
+            'obats' => $obats,
+            'search' => $search,
+        ]);
     }
 
     public function store(Request $request)
