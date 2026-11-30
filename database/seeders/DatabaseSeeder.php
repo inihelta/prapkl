@@ -50,7 +50,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-        Siswa::create([
+        $siswa1 = Siswa::create([
             "nama" => 'Ahmad Fauzan',
             "kelas" => 'XI-1',
             "jurusan" => 'PPLG',
@@ -58,7 +58,7 @@ class DatabaseSeeder extends Seeder
             "no_hp" => "081234567891",
         ]);
 
-        Siswa::create([
+        $siswa2 = Siswa::create([
             "nama" => 'Rizky Pratama ',
             "kelas" => 'XI-2',
             "jurusan" => 'PPLG',
@@ -77,24 +77,10 @@ class DatabaseSeeder extends Seeder
         $siswas = Siswa::all();
         $obats = Obat::all();
 
-        Kunjungan::create([
-            'siswa_id' => $siswas->where('nama', 'Ahmad Fauzan')->first()->id,
-            'obat_id' => $obats->where('nama_obat', 'Paracetamol')->first()->id,
-            'tanggal_kunjungan' => Carbon::now()->subDays(2),
-            'keluhan' => 'Sakit kepala dan demam ringan',
-            'jumlah_obat' => 2,
-        ]);
+
 
         Kunjungan::create([
-            'siswa_id' => $siswas->where('nama', 'Rizky Pratama')->first()->id,
-            'obat_id' => $obats->where('nama_obat', 'Antasida')->first()->id,
-            'tanggal_kunjungan' => Carbon::now()->subDay(),
-            'keluhan' => 'Perut kembung dan mual',
-            'jumlah_obat' => 3,
-        ]);
-
-        Kunjungan::create([
-            'siswa_id' => $siswas->where('nama', 'Dinda Putri')->first()->id,
+            'siswa_id' => $siswa1->id,
             'obat_id' => $obats->where('nama_obat', 'Plester Luka')->first()->id,
             'tanggal_kunjungan' => Carbon::now(),
             'keluhan' => 'Luka sayat di tangan saat olahraga',
@@ -102,7 +88,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Kunjungan::create([
-            'siswa_id' => $siswas->where('nama', 'Ahmad Fauzan')->first()->id,
+            'siswa_id' => $siswa2->id,
             'obat_id' => null,
             'tanggal_kunjungan' => Carbon::now()->subHours(3),
             'keluhan' => 'Konsultasi rutin, tidak ada keluhan spesifik',
