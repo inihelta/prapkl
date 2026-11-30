@@ -59,15 +59,28 @@ class KunjunganController extends Controller
         $validated['jumlah_obat'] = $request->filled('obat_id') ? ($validated['jumlah_obat'] ?? 1) : 0;
 
         DB::transaction(function () use ($validated, $kunjungan) {
-            if ($kunjungan->obat_id && $kunjungan->jumlah_obat > 0) {
-                Obat::where('id', $kunjungan->obat_id)->increment('jumlah_stok', $kunjungan->jumlah_obat);
+            $oldObatId = $kunjungan->obat_id;
+            $oldJumlah = $kunjungan->jumlah_obat;
+            $newObatId = $validated['obat_id'] ?? null;
+            $newJumlah = $validated['jumlah_obat'] ?? 0;
+
+            if ($oldObatId && $oldJumlah > 0) {
+                if ($oldObatId === $newObatId) {
+                    $delta = $newJumlah - $oldJumlah;
+                    if ($delta !== 0) {
+                        Obat::where('id', $oldObatId)->decrement('jumlah_stok', $delta);
+                    }
+                } else {
+                    Obat::where('id', $oldObatId)->increment('jumlah_stok', $oldJumlah);
+                    if ($newObatId && $newJumlah > 0) {
+                        Obat::where('id', $newObatId)->decrement('jumlah_stok', $newJumlah);
+                    }
+                }
+            } elseif ($newObatId && $newJumlah > 0) {
+                Obat::where('id', $newObatId)->decrement('jumlah_stok', $newJumlah);
             }
 
             $kunjungan->update($validated);
-
-            if (!empty($validated['obat_id']) && $validated['jumlah_obat'] > 0) {
-                Obat::where('id', $validated['obat_id'])->decrement('jumlah_stok', $validated['jumlah_obat']);
-            }
         });
 
         return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil diperbarui.');

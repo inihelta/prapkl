@@ -17,8 +17,11 @@ return new class extends Migration
             $table->string('kategori');
             $table->integer('jumlah_stok');
             $table->string('satuan')->default('Pcs');
-            $table->date('tanggal_kadaluarsa');
+            $table->date('tanggal_kadaluarsa')->nullable();
             $table->timestamps();
+
+            $table->index('jumlah_stok');
+            $table->index('tanggal_kadaluarsa');
         });
     }
 

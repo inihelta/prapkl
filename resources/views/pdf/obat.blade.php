@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>Data Obat</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; margin: 20px; }
+        body { font-family: 'DejaVu Sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; margin: 20px; }
         h1 { text-align: center; color: #333; margin-bottom: 5px; }
         .subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 11px; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }

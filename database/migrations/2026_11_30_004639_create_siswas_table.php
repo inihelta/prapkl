@@ -19,6 +19,9 @@ return new class extends Migration
             $table->enum('jenis_kelamin', ["L", "P"]);
             $table->string('no_hp');
             $table->timestamps();
+
+            $table->index('nama');
+            $table->index('kelas');
         });
     }
 

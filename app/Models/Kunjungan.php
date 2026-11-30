@@ -21,10 +21,10 @@ class Kunjungan extends Model
 
     public function obat(): BelongsTo
     {
-        return $this->BelongsTo(Obat::class);
+        return $this->belongsTo(Obat::class);
     }
     public function siswa(): BelongsTo
     {
-        return $this->BelongsTo(Siswa::class);
+        return $this->belongsTo(Siswa::class);
     }
 }

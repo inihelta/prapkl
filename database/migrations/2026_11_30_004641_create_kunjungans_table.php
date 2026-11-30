@@ -19,6 +19,10 @@ return new class extends Migration
             $table->text('keluhan');
             $table->integer('jumlah_obat');
             $table->timestamps();
+
+            $table->index('siswa_id');
+            $table->index('obat_id');
+            $table->index('tanggal_kunjungan');
         });
     }
 

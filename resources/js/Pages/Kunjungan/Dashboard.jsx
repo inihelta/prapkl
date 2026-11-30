@@ -24,7 +24,7 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
         siswa_id: "",
         obat_id: "",
         keluhan: "",
-        jumlah_obat: 1,
+        jumlah_obat: 0,
         tanggal_kunjungan: new Date().toISOString().slice(0, 16),
     });
 
@@ -32,7 +32,7 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
         siswa_id: "",
         obat_id: "",
         keluhan: "",
-        jumlah_obat: 1,
+        jumlah_obat: 0,
         tanggal_kunjungan: "",
     });
 
@@ -332,12 +332,12 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
                             <TextInput
                                 id="jumlah_obat"
                                 type="number"
-                                min="1"
+                                min="0"
                                 value={createForm.data.jumlah_obat}
                                 onChange={(e) =>
                                     createForm.setData(
                                         "jumlah_obat",
-                                        parseInt(e.target.value) || 1,
+                                        parseInt(e.target.value) || 0,
                                     )
                                 }
                                 className="mt-1 block w-full"
@@ -487,12 +487,12 @@ export default function DashboardKunjungan({ kunjungans, siswas, obats }) {
                             <TextInput
                                 id="edit_jumlah_obat"
                                 type="number"
-                                min="1"
+                                min="0"
                                 value={editForm.data.jumlah_obat}
                                 onChange={(e) =>
                                     editForm.setData(
                                         "jumlah_obat",
-                                        parseInt(e.target.value) || 1,
+                                        parseInt(e.target.value) || 0,
                                     )
                                 }
                                 className="mt-1 block w-full"
