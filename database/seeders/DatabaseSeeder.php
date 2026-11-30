@@ -48,7 +48,7 @@ class DatabaseSeeder extends Seeder
             "kelas" => 'XI-1',
             "jurusan" => 'PPLG',
             "jenis_kelamin" => 'L',
-            "no_hp" => 081234567891,
+            "no_hp" => "081234567891",
         ]);
 
         Siswa::create([
@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
             "kelas" => 'XI-2',
             "jurusan" => 'PPLG',
             "jenis_kelamin" => 'L',
-            "no_hp" => 081234567892,
+            "no_hp" => "081234567892",
         ]);
 
         Siswa::create([
@@ -64,7 +64,7 @@ class DatabaseSeeder extends Seeder
             "kelas" => 'XI-1',
             "jurusan" => 'PPLG',
             "jenis_kelamin" => 'P',
-            "no_hp" => 081234567893,
+            "no_hp" => "081234567893",
         ]);
     }
 }
