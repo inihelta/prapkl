@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('kategori');
             $table->integer('jumlah_stok');
             $table->string('satuan');
-            $table->dateTime('tanggal_kadaluarsa');
+            $table->date('tanggal_kadaluarsa');
             $table->timestamps();
         });
     }

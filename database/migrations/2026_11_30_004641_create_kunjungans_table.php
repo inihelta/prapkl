@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('siswa_id')->constrained()->cascadeOnDelete();
             $table->foreignId('obat_id')->nullable()->constrained()->nullOnDelete();
-            $table->dateTime('tanggal_kunjungan');
+            $table->date('tanggal_kunjungan');
             $table->text('keluhan');
             $table->integer('jumlah_obat');
             $table->timestamps();

@@ -15,6 +15,10 @@ class Obat extends Model
         "tanggal_kadaluarsa"
     ];
 
+    protected $casts = [
+        'tanggal_kadaluarsa' => 'datetime',
+    ];
+
     public function Kunjungans(): HasMany
     {
         return $this->hasMany(Kunjungan::class);
